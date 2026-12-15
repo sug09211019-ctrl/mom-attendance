@@ -14,13 +14,78 @@
   <meta name="apple-mobile-web-app-title" content="어머니회 출석">
   <meta name="theme-color" content="#6B4FA2">
 
+  <script>
+    // Apps Script 웹앱 주소 (2027년도)
+    var APP_URL = 'https://script.google.com/macros/s/AKfycbzmkgQv1a6yKbfk1h6Pgb6JTWe6Evjnwd-vy6-bMJSHHsYPV0wH9_EGygKljUb0OhJM/exec';
+
+    // 홈 화면 아이콘으로 열었으면 바로 출석 앱으로 이동
+    var isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
+                       window.navigator.standalone === true;
+    if (isStandalone) {
+      window.location.replace(APP_URL);
+    }
+  </script>
+
   <style>
-    html, body { margin: 0; height: 100%; background: #f5f5f5; }
-    iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, 'Noto Sans KR', sans-serif;
+      background: #f5f5f5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      color: #333;
+      text-align: center;
+    }
+    .icon { width: 120px; height: 120px; border-radius: 28px; box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
+    h1 { font-size: 22px; margin-top: 20px; }
+    .open-btn {
+      display: block;
+      width: 100%;
+      max-width: 320px;
+      margin-top: 28px;
+      padding: 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #6B4FA2 0%, #8E7CC3 100%);
+      color: white;
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba(107, 79, 162, 0.4);
+    }
+    .guide {
+      margin-top: 28px;
+      max-width: 320px;
+      width: 100%;
+      background: white;
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 14px;
+      line-height: 1.7;
+      text-align: left;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .guide b { color: #6B4FA2; }
   </style>
 </head>
 <body>
-  <!-- ↓ 아래 주소를 Apps Script 웹앱 주소(.../exec)로 바꾸세요 -->
-  <iframe src="https://script.google.com/macros/s/여기에_배포ID/exec" allow="clipboard-write"></iframe>
+  <img class="icon" src="icon-512.png" alt="어머니회">
+  <h1>어머니회 출석체크</h1>
+
+  <a class="open-btn" id="open-btn" href="#">출석체크 열기</a>
+
+  <div class="guide">
+    <b>📱 홈 화면에 추가하기</b><br>
+    · 안드로이드(크롬): 오른쪽 위 ⋮ → <b>홈 화면에 추가</b><br>
+    · 아이폰(사파리): 아래 공유 버튼 □↑ → <b>홈 화면에 추가</b><br>
+    다음부터는 하트 아이콘을 누르면 바로 열립니다.
+  </div>
+
+  <script>
+    document.getElementById('open-btn').href = APP_URL;
+  </script>
 </body>
 </html>
