@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>어머니회 출석</title>
+  <title>어머니회</title>
 
   <!-- 홈 화면 아이콘 -->
   <link rel="manifest" href="manifest.json">
@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="어머니회 출석">
+  <meta name="apple-mobile-web-app-title" content="어머니회">
   <meta name="theme-color" content="#6B4FA2">
 
   <script>
@@ -79,13 +79,18 @@
 
   <div class="guide">
     <b>📱 홈 화면에 추가하기</b><br>
-    · 안드로이드(크롬): 오른쪽 위 ⋮ → <b>홈 화면에 추가</b><br>
+    · 안드로이드(크롬): 오른쪽 위 ⋮ → <b>앱 설치</b> (없으면 <b>홈 화면에 추가</b>)<br>
     · 아이폰(사파리): 아래 공유 버튼 □↑ → <b>홈 화면에 추가</b><br>
     다음부터는 하트 아이콘을 누르면 바로 열립니다.
   </div>
 
   <script>
     document.getElementById('open-btn').href = APP_URL;
+
+    // 앱 설치용 서비스 워커 등록
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(function() {});
+    }
   </script>
 </body>
 </html>
